@@ -1,0 +1,11 @@
+services:
+  api:
+    build: .
+    container_name: clientes_api
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=sqlite:////app/data/data.db
+    volumes:
+      - ./app:/app/app
+      - ./data:/app/data
